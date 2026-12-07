@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kvcache-bench"
+version = "0.2.0"
+description = "Modular GPT-2 KV cache implementations (Basic, GQA, Blocked/Paged, Quantized), quality evals, and benchmarks"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=0.25.0",
+    "matplotlib>=3.9",
+    "numpy>=1.26.0",
+    "pydantic>=2.7.0",
+    "safetensors>=0.4.0",
+    "tiktoken>=0.7.0",
+    "torch>=2.4.0",
+    "tqdm>=4.66.0",
+    "transformers>=4.44.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "modal>=0.64.0",
+    "mypy>=1.10.0",
+    "pytest>=8.0.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+kvcache-generate = "kvcache_bench.generate:main"
+kvcache-eval-gqa = "kvcache_bench.evaluate_gqa:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kvcache_bench"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
